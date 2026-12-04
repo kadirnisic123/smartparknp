@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-navy: #1f2831;
+  --color-navy-900: #161c23;
+  --color-navy-700: #2f3b47;
+  --color-brand: #004c97;
+  --color-brand-600: #003a75;
+  --color-brand-50: #e8f0f9;
+  --color-accent: #00aeef;
+  --color-ok: #16a34a;
+  --color-ok-50: #ecfdf3;
+  --color-warn: #f59e0b;
+  --color-warn-50: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-50: #fef2f2;
+  --color-canvas: #f2f2f2;
+  --color-surface: #ffffff;
+  --color-ink: #414042;
+  --color-muted: #6b6b70;
+  --color-line: #e0e0e0;
+  --color-line-strong: #c9c9cd;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-panel: 0 1px 2px rgb(31 40 49 / 0.05), 0 10px 28px -14px rgb(31 40 49 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors
+      h-10 px-4 select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-600;
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:bg-navy-700;
+  }
+  .btn-outline {
+    @apply border border-line-strong bg-surface text-ink hover:bg-canvas;
+  }
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-brand;
+  }
+  .btn-ghost {
+    @apply text-ink hover:bg-slate-100;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[13px];
+  }
+  .input {
+    @apply h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink
+      placeholder:text-slate-400 transition-colors
+      focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand/15;
+  }
+  .label {
+    @apply text-[13px] font-medium text-ink;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.16em] text-muted;
+    font-family: var(--font-heading);
+  }
+  .section-title {
+    @apply text-2xl font-bold uppercase tracking-wide text-navy sm:text-[28px];
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--color-accent);
+  }
+  .section-title.is-centered { text-align: center; }
+  .section-title.is-centered::after { margin-inline: auto; }
+  .white-box {
+    @apply rounded-lg bg-surface shadow-[var(--shadow-panel)];
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .plate {
+    @apply inline-flex items-center rounded-sm border border-navy/80 bg-white font-mono text-[12px] font-semibold
+      tracking-wider text-navy overflow-hidden;
+  }
+}
+
+/* Leaflet adjustments */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9eef3;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+.sp-marker {
+  background: transparent;
+  border: 0;
+}
+
+@keyframes sp-pulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.sp-pulse { animation: sp-pulse 1.8s ease-out infinite; }
+
+@keyframes sp-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.sp-in { animation: sp-in 220ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-pulse, .sp-in { animation: none; }
+}
+
+/* Parking layout (SVG) */
+.sp-space { cursor: default; outline: none; }
+.sp-space[data-selectable="true"] { cursor: pointer; }
+.sp-space[data-selectable="true"]:hover .sp-fill { fill-opacity: 0.45; }
+.sp-space:focus-visible .sp-hit { stroke: #fff; stroke-width: 3; }
+.sp-space .sp-fill { transition: fill-opacity 120ms ease, fill 120ms ease; }
+.sp-dim { opacity: 0.28; }

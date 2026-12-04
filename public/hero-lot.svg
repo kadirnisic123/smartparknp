@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="700" fill="#16314f"/>
+  <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="4" fill="none">
+    <path d="M0 140H1600M0 560H1600"/>
+    <path d="M0 140V0M110 140V0M220 140V0M330 140V0M440 140V0M550 140V0M660 140V0M770 140V0M880 140V0M990 140V0M1100 140V0M1210 140V0M1320 140V0M1430 140V0M1540 140V0"/>
+    <path d="M0 560V700M110 560V700M220 560V700M330 560V700M440 560V700M550 560V700M660 560V700M770 560V700M880 560V700M990 560V700M1100 560V700M1210 560V700M1320 560V700M1430 560V700M1540 560V700"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="40 30"><path d="M0 350H1600"/></g>
+  <g fill="#00aeef" fill-opacity="0.35">
+    <rect x="125" y="30" width="80" height="95" rx="14"/><rect x="345" y="30" width="80" height="95" rx="14"/>
+    <rect x="675" y="30" width="80" height="95" rx="14"/><rect x="1015" y="30" width="80" height="95" rx="14"/>
+    <rect x="1335" y="30" width="80" height="95" rx="14"/><rect x="15" y="575" width="80" height="95" rx="14"/>
+    <rect x="455" y="575" width="80" height="95" rx="14"/><rect x="895" y="575" width="80" height="95" rx="14"/>
+    <rect x="1225" y="575" width="80" height="95" rx="14"/><rect x="1445" y="575" width="80" height="95" rx="14"/>
+  </g>
+</svg>
